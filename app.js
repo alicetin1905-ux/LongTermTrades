@@ -76,7 +76,6 @@
       fundInt: fInt,
       fundPaid: state.fundPaid[t.symbol] ?? null,
       ...athFields(t, q, mark),
-      ...tpFields(t, q, mark),
       closes,
       chg7d: closes.length > 1 && has ? (mark / closes[0] - 1) * 100 : null
     };
@@ -94,15 +93,6 @@
       athProgress: mark != null ? Math.max(0, Math.min(1, (mark - t.entry) / (ath - t.entry))) : 0
     };
   }
-  function tpFields(t, q, mark) {
-    const tps = (t.tps || []).filter((x) => x && x.price > 0).slice().sort((a, b) => a.price - b.price).map((x, i) => ({
-      label: x.label || 'TP' + (i + 1), price: x.price, pct: x.pct || 0,
-      hit: mark != null && mark >= x.price,
-      pnl: q * (x.pct || 0) / 100 * (x.price - t.entry),
-      dist: mark != null ? (x.price / mark - 1) * 100 : null
-    }));
-    return { tps, tpPnl: tps.reduce((a, x) => a + x.pnl, 0), tpPct: tps.reduce((a, x) => a + x.pct, 0), tpHits: tps.filter((x) => x.hit).length };
-  }
   const priceR = (v, sig = 4) => v == null || !isFinite(v) ? '—' : v >= 1000 ? NF[0].format(v) : String(Number(v.toPrecision(sig)));
   const signed0 = (v) => v == null || !isFinite(v) ? '—' : sign(v) + NF[0].format(Math.abs(v));
   const monthYear = (d) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('nl-NL', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
@@ -110,16 +100,6 @@
 
   /* ---------- tiles: built once, then only attributes and text change ---------- */
   const tileEls = {};
-  function tpBlock(t) {
-    const f = tpFields(t, t.margin * t.leverage / t.entry, null);
-    if (!f.tps.length) return '<div class="t-tp"><div class="tp-head"><b>Winst nemen</b></div><div class="tp-foot">Nog geen take-profits in trades.js.</div></div>';
-    const rest = 100 - f.tpPct;
-    return `<div class="t-tp">
-      <div class="tp-head"><b>Winst nemen</b><span data-k="tpSum">—</span></div>
-      ${f.tps.map((x, i) => `<div class="tp-row" data-k="tp${i}"><span class="tp-l">${esc(x.label)}</span><span class="tp-p">${priceR(x.price, 6)}</span><span class="tp-s">${NF[0].format(x.pct)}%</span><span class="tp-v ${tone(x.pnl)}">${signed0(x.pnl)}</span><span class="tp-d" data-k="tpd${i}">—</span></div>`).join('')}
-      <div class="tp-foot">Hele plan: <b class="${tone(f.tpPnl)}">${signed0(f.tpPnl)} USDT</b>${rest > 0 ? `, ${NF[0].format(rest)}% blijft open` : ''}</div>
-    </div>`;
-  }
   function buildTiles() {
     const box = $('tiles');
     TRADES.forEach((t) => {
@@ -163,7 +143,6 @@
             <div><b data-k="cycMx">—</b><small>op je marge</small></div>
           </div>
         </div>
-        ${tpBlock(t)}
         <div class="rail" data-k="rail" role="img">
           <div class="tr"></div><div class="zone" data-k="rZone"></div><div class="fill" data-k="rFill"></div>
           <div class="mk" data-k="rLiq" style="background:var(--down)"></div><div class="mk" data-k="rSl" style="background:var(--warn)"></div>
@@ -257,11 +236,6 @@
     setText(refs.fundDay, usd(r.fundingDay, false), tone(r.fundingDay));
     setText(refs.fundMonth, usd(r.fundingMonth, false), tone(r.fundingMonth));
     setText(refs.fundPaid, r.fundPaid != null ? usd(r.fundPaid, false) : (r.opened || r.placed) ? 'laden…' : 'datum?', r.fundPaid != null ? tone(r.fundPaid) : '');
-    r.tps.forEach((x, i) => {
-      if (refs['tp' + i]) refs['tp' + i].classList.toggle('hit', x.hit);
-      setText(refs['tpd' + i], x.hit ? '✓ geraakt' : x.dist == null ? '—' : pct(x.dist, true));
-    });
-    if (refs.tpSum) setText(refs.tpSum, `${r.tpHits}/${r.tps.length} geraakt`);
     updateSpark(refs, r);
     updateRail(refs, r);
     if (r.ath) {

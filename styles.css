@@ -121,19 +121,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--up);outline-off
 
 /* cyclus-regel in tegel */
 .t-cyc{display:grid;gap:8px;padding:12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
-/* take-profit plan */
-.t-tp{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
-.tp-head{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
-.tp-head span{color:var(--muted)}
-.tp-row{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3em 4.6em 5.4em;gap:6px;align-items:center;font-size:12.5px;font-variant-numeric:tabular-nums;padding:3px 0;border-top:1px solid var(--line)}
-.tp-row span{white-space:nowrap}
-.tp-l{color:var(--muted)}
-.tp-s{color:var(--muted);text-align:right}
-.tp-v,.tp-d{text-align:right}
-.tp-d{color:var(--muted)}
-.tp-row.hit .tp-d{color:var(--up);font-weight:600}
-.tp-row.hit .tp-p{text-decoration:line-through;text-decoration-color:var(--up)}
-.tp-foot{font-size:12px;color:var(--muted);margin-top:4px}
 /* cyclus-sectie */
 .cyc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(18px,3vw,40px);align-items:start}
 .cyc-ctl{display:grid;gap:8px}
