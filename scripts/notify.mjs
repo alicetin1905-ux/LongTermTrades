@@ -20,7 +20,8 @@ if (!TOPIC) {
 
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(new URL('../trades.js', import.meta.url), 'utf8'), ctx);
-const TRADES = ctx.window.TRADES.map((t) => ({ leverage: 5, cgMult: 1, ...t }));
+const TRADES = ctx.window.TRADES.filter((t) => !t.closed).map((t) => ({ leverage: 5, cgMult: 1, ...t }));
+const OPEN_KEY = TRADES.map((t) => t.symbol).join(',');
 
 async function getJson(url, opts) {
   const res = await fetch(url, { ...opts, signal: AbortSignal.timeout(15000) });
@@ -96,6 +97,10 @@ if (TEST) {
   await send({ title: `Long Trades testmelding: ${usd(pnl)}`, message: status + `\nJe krijgt een melding bij elke verandering van ${THRESHOLD}% van je marge (${f2.format(margin * THRESHOLD / 100)} USDT).`, tags: ['white_check_mark'], priority: 3 });
 }
 
+if (state && state.openKey && state.openKey !== OPEN_KEY) {
+  console.log('Open posities gewijzigd (' + state.openKey + ' -> ' + OPEN_KEY + '); nieuwe nulmeting zonder melding.');
+  state = { ...state, anchorPnl: pnl, anchorRoe: roe, anchorAt: now };
+}
 if (!state || !isFinite(state.anchorRoe)) {
   if (!TEST) await send({ title: `Long Trades meldingen staan aan: ${usd(pnl)}`, message: status + `\nVolgende melding bij ±${THRESHOLD}% van je marge (±${f2.format(margin * THRESHOLD / 100)} USDT).`, tags: ['bell'], priority: 3 });
   state = { anchorPnl: pnl, anchorRoe: roe, anchorAt: now };
@@ -141,5 +146,6 @@ for (const t of TRADES) {
   }
 }
 state.tpInit = true;
+state.openKey = OPEN_KEY;
 state.lastPnl = pnl; state.lastRoe = roe; state.lastCheck = now;
 fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));

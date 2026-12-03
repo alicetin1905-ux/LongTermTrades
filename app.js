@@ -1,7 +1,14 @@
 (() => {
   'use strict';
 
-  const TRADES = (window.TRADES || []).map((t) => ({ leverage: 5, ...t, placed: t.placed || window.ORDERS_PLACED || null }));
+  const ALL = (window.TRADES || []).map((t) => ({ leverage: 5, ...t, placed: t.placed || window.ORDERS_PLACED || null }));
+  const TRADES = ALL.filter((t) => !t.closed);   // open posities
+  const CLOSED = ALL.filter((t) => t.closed).map((t) => {
+    const qty = t.margin * t.leverage / t.entry, c = t.closed;
+    const pnl = c.pnl != null && isFinite(c.pnl) ? +c.pnl : c.price ? qty * (c.price - t.entry) : null;
+    return { ...t, pnl, exact: c.pnl != null && isFinite(c.pnl) };
+  });
+  const REALIZED = CLOSED.reduce((a, t) => a + (t.pnl || 0), 0);
   const REST_HOSTS = ['https://api.bybit.com', 'https://api.bytick.com'];
   const WS_URL = 'wss://stream.bybit.com/v5/public/linear';
   const NEAR_SL = 8; // % afstand tot SL waarbij een tegel oranje oplicht
@@ -266,7 +273,14 @@
     const margin = sum('margin'), pnl = sum('pnl', live), roe = margin ? pnl / margin * 100 : null;
     const loss = sum('lossSl');
     setText($('h-margin'), usd0(margin));
+    setText($('h-count'), String(rows.length));
+    setText($('k-count'), String(rows.length));
     if (!live.length) return;
+    if (CLOSED.length) {
+      $('h-closed').hidden = false;
+      setText($('h-realized'), usd(REALIZED), tone(REALIZED));
+      setText($('h-total'), usd(REALIZED + pnl), tone(REALIZED + pnl));
+    }
     setText($('h-pnl'), usd(pnl, false));
     setAttr($('h-pnl-wrap'), 'class', 'hero-pnl ' + tone(pnl));
     setText($('h-roe'), pct(roe, true), 'chip ' + tone(roe));
@@ -707,7 +721,25 @@
   window.addEventListener('resize', () => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; schedule(); } });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
 
+  /* ---------- gesloten posities ---------- */
+  function buildClosed() {
+    if (!CLOSED.length) return;
+    $('gesloten').hidden = false;
+    setText($('h-closed-names'), CLOSED.map((t) => t.name).join(' en '));
+    $('closed-rows').innerHTML = CLOSED.map((t) => `<tr>
+      <td>${esc(t.name)}</td>
+      <td data-l="Entry">${price(t.entry)}</td>
+      <td data-l="Gesloten op">${t.closed.price ? price(t.closed.price) : '—'}</td>
+      <td data-l="Datum">${esc(t.closed.date || '—')}</td>
+      <td data-l="Resultaat" class="${tone(t.pnl)}">${usd(t.pnl, false)}${t.exact ? '' : ' *'}</td>
+      <td data-l="Van je marge" class="${tone(t.pnl)}">${t.pnl == null ? '—' : pct(t.pnl / t.margin * 100, true)}</td></tr>`).join('');
+    const marg = CLOSED.reduce((a, t) => a + t.margin, 0);
+    setText($('closed-total'), usd(REALIZED), tone(REALIZED));
+    setText($('closed-sub'), `op ${usd0(marg)} marge (${pct(REALIZED / marg * 100, true)})`);
+  }
+
   /* ---------- start ---------- */
+  buildClosed();
   buildTiles();
   render();
   loadTickers().catch(() => {});

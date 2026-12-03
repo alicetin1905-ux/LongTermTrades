@@ -36,15 +36,16 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-main">
-        <p class="label">Ongerealiseerde PnL, 8 longs op 5x</p>
+        <p class="label">Ongerealiseerde PnL, <span id="h-count">—</span> open longs op 5x</p>
         <div class="hero-pnl" id="h-pnl-wrap"><span id="h-pnl">—</span><span class="unit">USDT</span></div>
         <div class="hero-roe"><span id="h-roe" class="chip">—</span> <span class="muted">ROE op <span id="h-margin">—</span> marge</span></div>
         <p class="hero-line" id="h-msg">Koersen van Bybit laden…</p>
+        <p class="hero-closed" id="h-closed" hidden>Gesloten (<span id="h-closed-names">—</span>): <b id="h-realized">—</b> gerealiseerd. Totaal resultaat: <b id="h-total">—</b>.</p>
         <p class="hero-line" id="h-line" hidden>Het dichtst bij een stop-loss zit <b id="l-near">—</b>, nog <b id="l-nearpct">—</b> boven de SL. Beste trade: <b id="l-best">—</b>, slechtste: <b id="l-worst">—</b>.</p>
       </div>
       <div class="kpis">
         <div class="kpi"><span class="label">Positiegrootte</span><b id="k-size">—</b><small>nu waard <span id="k-value">—</span></small></div>
-        <div class="kpi"><span class="label">In de plus</span><b id="k-winners">—</b><small>van de 8 posities</small></div>
+        <div class="kpi"><span class="label">In de plus</span><b id="k-winners">—</b><small>van de <span id="k-count">—</span> open posities</small></div>
         <div class="kpi"><span class="label">Verlies als alle SL's raken</span><b class="down" id="k-loss">—</b><small><span id="k-losspct">—</span> van je marge</small></div>
         <div class="kpi"><span class="label">Funding per dag</span><b id="k-fund">—</b><small>bij huidige funding rates</small></div>
         <div class="kpi kpi-wide" id="kpi-ath">
@@ -69,6 +70,22 @@
       </div>
     </div>
     <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="wrap sec" id="gesloten" hidden>
+    <div class="sec-head">
+      <div>
+        <h2>Gesloten posities</h2>
+        <p class="muted">* Berekend op je SL-prijs, zonder kosten, funding of slippage. Vul in trades.js bij <code>closed.pnl</code> het echte bedrag uit Bybit (Closed P&amp;L) in.</p>
+      </div>
+      <div class="closed-sum"><b id="closed-total">—</b><small id="closed-sub">—</small></div>
+    </div>
+    <div class="panel scroll">
+      <table class="tbl">
+        <thead><tr><th>Munt</th><th>Entry</th><th>Gesloten op</th><th>Datum</th><th>Resultaat</th><th>Van je marge</th></tr></thead>
+        <tbody id="closed-rows"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="wrap sec" id="cyclus">

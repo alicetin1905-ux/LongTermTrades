@@ -14,6 +14,11 @@ Live dashboard voor 8 long posities op 5x, met Bybit-koersen (USDT-perpetuals).
 
 Alles staat in [`trades.js`](trades.js). Pas entry, SL, liquidatieprijs, marge, hefboom, take-profits (`tps`) of openingsdatum (`opened`) aan, commit, en de site en de meldingen rekenen de rest uit.
 
+## Positie gesloten?
+
+Zet bij die positie in `trades.js` een `closed: { date: 'JJJJ-MM-DD', price: <slotprijs>, pnl: <Closed P&L uit Bybit> }`.
+De positie verdwijnt dan uit de tegels, totalen en meldingen en staat onder **Gesloten posities**.
+
 ## Live zetten (GitHub Pages)
 
 1. GitHub Pages werkt op een **privé** repo alleen met GitHub Pro/Team. Anders: maak de repo openbaar (je posities zijn dan zichtbaar) of gebruik Netlify / Vercel / Cloudflare Pages (gratis, werkt ook met privé repo's).
