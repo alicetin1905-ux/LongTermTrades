@@ -35,6 +35,7 @@ window.TRADES = [
     closed: { date: '2026-12-03 13:14', price: 0.00307, pnl: -235.5753 }, // SL geraakt; Closed P&L uit Bybit
     tps: [{ label: '2x', price: 0.0076, pct: 25 }, { label: 'ATH', price: 0.028, pct: 25 }, { label: 'Cyclus', price: 0.04, pct: 50 }] },
   { name: 'QNT',      symbol: 'QNTUSDT',      entry: 150,       sl: 122,     liq: 121.22,   margin: 150, leverage: 5, coingecko: 'quant-network', ath: 427.42, athDate: '2021-09-11',
-    opened: '2026-11-18T20:00:00Z', // uit Bybit: eerste funding 19-11 01:00 (NL-tijd), dus gevuld 18-11 tussen 17:00 en 01:00
+    opened: '2026-11-18T16:20:40Z', // uit Bybit: geopend 18-11 17:20 (NL-tijd)
+    closed: { date: '2026-12-04 23:17', price: 122, pnl: -141.337 }, // SL geraakt; Closed P&L uit Bybit
     tps: [{ label: '2x', price: 300, pct: 25 }, { label: 'ATH', price: 427, pct: 25 }, { label: 'Cyclus', price: 610, pct: 50 }] }
 ];
