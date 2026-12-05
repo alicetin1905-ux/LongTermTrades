@@ -17,18 +17,22 @@ window.TRADES = [
     tps: [{ label: 'TP1', price: 100000, pct: 25 }, { label: 'ATH', price: 126080, pct: 25 }, { label: 'Cyclus', price: 180000, pct: 50 }] },
   { name: 'ETH',      symbol: 'ETHUSDT',      entry: 1794,      sl: 1450,    liq: 1440,     margin: 302, leverage: 5, coingecko: 'ethereum', ath: 4946.05, athDate: '2025-08-24',
     opened: '2026-11-17T12:00:00Z', // uit Bybit: eerste funding 17-11 17:00 (NL-tijd), dus gevuld tussen 09:00 en 17:00
+    closed: { date: '2026-12-04/05', price: 1450, pnl: null }, // SL geraakt; schatting op SL-prijs, vul pnl in uit Bybit (Closed P&L)
     tps: [{ label: '2x', price: 3588, pct: 25 }, { label: 'ATH', price: 4946, pct: 25 }, { label: 'Cyclus', price: 7060, pct: 50 }] },
   { name: 'SOL',      symbol: 'SOLUSDT',      entry: 71.07,     sl: 57.5,    liq: 57.3,     margin: 323, leverage: 5, coingecko: 'solana', ath: 293.31, athDate: '2025-01-19',
     opened: null, // exact vulmoment, bijv. '2026-11-19' of '2026-11-19T16:00:00Z' (optioneel)
+    closed: { date: '2026-12-04/05', price: 57.5, pnl: null }, // SL geraakt; schatting op SL-prijs, vul pnl in uit Bybit (Closed P&L)
     tps: [{ label: '2x', price: 142, pct: 25 }, { label: 'ATH', price: 293, pct: 25 }, { label: 'Cyclus', price: 418, pct: 50 }] },
   { name: 'HYPE',     symbol: 'HYPEUSDT',     entry: 63.72,     sl: 51.8,    liq: 51.7,     margin: 294, leverage: 5, coingecko: 'hyperliquid', ath: 97.96, athDate: '2026-09-23',
     opened: null, // exact vulmoment, bijv. '2026-11-19' of '2026-11-19T16:00:00Z' (optioneel)
     tps: [{ label: 'ATH', price: 98, pct: 25 }, { label: 'TP2', price: 120, pct: 25 }, { label: 'Cyclus', price: 140, pct: 50 }] },
   { name: 'LINK',     symbol: 'LINKUSDT',     entry: 8.98,      sl: 7.35,    liq: 7.3,      margin: 243, leverage: 5, coingecko: 'chainlink', ath: 52.7, athDate: '2021-05-09',
     opened: null, // exact vulmoment, bijv. '2026-11-19' of '2026-11-19T16:00:00Z' (optioneel)
+    closed: { date: '2026-12-04/05', price: 7.35, pnl: null }, // SL geraakt; schatting op SL-prijs, vul pnl in uit Bybit (Closed P&L)
     tps: [{ label: '2x', price: 18, pct: 25 }, { label: 'ATH', price: 52.7, pct: 25 }, { label: 'Cyclus', price: 75, pct: 50 }] },
   { name: 'ONDO',     symbol: 'ONDOUSDT',     entry: 0.2921,    sl: 0.238,   liq: 0.2371,   margin: 231, leverage: 5, coingecko: 'ondo-finance', ath: 2.14, athDate: '2024-12-15',
     opened: null, // exact vulmoment, bijv. '2026-11-19' of '2026-11-19T16:00:00Z' (optioneel)
+    closed: { date: '2026-12-04/05', price: 0.238, pnl: null }, // SL geraakt; schatting op SL-prijs, vul pnl in uit Bybit (Closed P&L)
     tps: [{ label: '2x', price: 0.58, pct: 25 }, { label: 'ATH', price: 2.14, pct: 25 }, { label: 'Cyclus', price: 3.05, pct: 50 }] },
   { name: '1000PEPE', symbol: '1000PEPEUSDT', entry: 0.0037891, sl: 0.00307, liq: 0.003059, margin: 249, leverage: 5, coingecko: 'pepe', cgMult: 1000, ath: 0.02803, athDate: '2024-12-09',
     opened: '2026-11-16T00:41:05Z', // uit Bybit: geopend 16-11 01:41 (NL-tijd)
